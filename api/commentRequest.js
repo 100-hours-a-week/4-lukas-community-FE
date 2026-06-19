@@ -12,7 +12,7 @@ export const deleteComment = (postId, commentId) => {
     return result;
 };
 
-export const updateComment = (postId, commentId, commentContent) => {
+export const updateComment = (postId, commentId, comment) => {
     const result = requestJson(
         `${getServerUrl()}/posts/${postId}/comments/${commentId}`,
         {
@@ -21,7 +21,7 @@ export const updateComment = (postId, commentId, commentContent) => {
                 'Content-Type': 'application/json',
             },
             credentials: 'include',
-            body: JSON.stringify(commentContent),
+            body: JSON.stringify(comment),
         },
     );
     return result;

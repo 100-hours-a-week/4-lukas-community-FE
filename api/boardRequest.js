@@ -16,14 +16,14 @@ export const deletePost = async postId => {
     return result;
 };
 
-export const writeComment = async (pageId, comment) => {
-    const result = await requestJson(`${getServerUrl()}/posts/${pageId}/comments`, {
+export const writeComment = async (postId, comment) => {
+    const result = await requestJson(`${getServerUrl()}/posts/${postId}/comments`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
         },
         credentials: 'include',
-        body: JSON.stringify({ commentContent: comment }),
+        body: JSON.stringify({comment: comment})
     });
     return result;
 };

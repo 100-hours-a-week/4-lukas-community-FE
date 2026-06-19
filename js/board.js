@@ -145,7 +145,7 @@ const setBoardDetail = data => {
 };
 
 const setBoardModify = async (data, myInfo) => {
-    if (myInfo.idx === data.writerId) {
+    if (data.userId === myInfo.userId) {
         const modifyElement = document.querySelector('.hidden');
         modifyElement.classList.remove('hidden');
 
@@ -171,7 +171,7 @@ const setBoardModify = async (data, myInfo) => {
             window.location.href = `/html/board-modify.html?postId=${data.id}`;
         });
     }
-};
+}
 
 const getBoardComment = async id => {
     const { ok, status, data } = await getComments(id);

@@ -130,17 +130,13 @@ const addSortEvent = () => {
 };
 
 const addInfinityScrollEvent = () => {
-    
-    page = 0;
-    isEnd = false;
-    isProcessing = false;
-
     window.addEventListener('scroll', async () => {
         const hasScrolledToThreshold =
             window.scrollY + window.innerHeight >=
             document.documentElement.scrollHeight * SCROLL_THRESHOLD;
+
         if (hasScrolledToThreshold) {
-            await loadBoardItems(); 
+            await loadBoardItems();
         }
     });
 };

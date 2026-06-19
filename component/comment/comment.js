@@ -64,7 +64,7 @@ const CommentItem = (data, writerId, postId, commentId) => {
             // 서버로 수정된 댓글 내용 전송하는 로직
             const updatedContent = textarea.value;
             const sendData = {
-                commentContent: updatedContent,
+                comment: updatedContent,
             };
 
             const { ok } = await updateComment(postId, commentId, sendData);
@@ -113,7 +113,7 @@ const CommentItem = (data, writerId, postId, commentId) => {
     infoDiv.className = 'commentInfoHeader';
 
     const h3 = document.createElement('h3');
-    h3.textContent = data.author ? data.author.nickname : '';
+    h3.textContent = data.nickname || '';
     infoDiv.appendChild(h3);
 
     const h4 = document.createElement('h4');
@@ -122,10 +122,7 @@ const CommentItem = (data, writerId, postId, commentId) => {
     h4.textContent = formattedDate;
     infoDiv.appendChild(h4);
 
-    if (
-        data.author &&
-        parseInt(data.author.userId, 10) === parseInt(writerId, 10)
-    ) {
+    if (parseInt(data.userId, 10) === parseInt(writerId, 10)) {
         const buttonWrap = document.createElement('span');
 
         const deleteButton = document.createElement('button');
@@ -142,7 +139,7 @@ const CommentItem = (data, writerId, postId, commentId) => {
     }
 
     const p = document.createElement('p');
-    p.innerHTML = data.content.replace(/(?:\r\n|\r|\n)/g, '<br>');
+    p.innerHTML = data.comment.replace(/(?:\r\n|\r|\n)/g,'<br>',);
 
     commentInfoWrap.appendChild(infoDiv);
     commentInfoWrap.appendChild(p);
